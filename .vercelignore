@@ -1,0 +1,14 @@
+# Never upload local secrets or build artifacts to the Vercel build.
+# Runtime configuration comes from Vercel Project → Environment Variables.
+.env
+.env.*
+.vercel
+node_modules
+.next
+*.log
+*.tsbuildinfo
+
+# Local-only docs / assets not needed at runtime
+Aurora.pdf
+Modify.pdf
+Building_Prompt.md

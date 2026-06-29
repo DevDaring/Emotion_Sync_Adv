@@ -1,0 +1,22 @@
+# Local pgvector for development. Start with:  docker compose up -d
+# Then in .env:  DB_DRIVER=pg  and  DATABASE_URL=postgresql://postgres:postgres@localhost:5432/resonad
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: resonad-pg
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: resonad
+    ports:
+      - "5432:5432"
+    volumes:
+      - resonad_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d resonad"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  resonad_pgdata:
